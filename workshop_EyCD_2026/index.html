@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jornada UAI en Estadística y Ciencia de Datos 2026. Speakers: Juan Hormazábal, Nicolás Rivera, Soledad Torres, Francisca Molina, Bernardo Broitman, Raúl Conejeros Risco y Mauricio Castro.">
+    <title>Jornada UAI en Estadística y Ciencia de Datos 2026</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(to right, #1d1e20, #00afd8);
+            color: white;
+            padding: 30px 20px 60px;
+            text-align: center;
+        }
+        .header-logos { text-align: left; margin-bottom: 24px; }
+        .header-logos img { height: 60px; max-width: 100%; object-fit: contain; }
+        header h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); }
+        header p { margin: 10px 0; font-size: 1.2rem; }
+        nav {
+            background: #eee;
+            display: flex;
+            justify-content: center;
+            gap: 12px 25px;
+            padding: 15px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 10px;
+        }
+        nav a:hover, nav a:focus-visible {
+            background: #dce4ff;
+            border-radius: 5px;
+        }
+        section { max-width: 1320px; margin: 40px auto; padding: 0 24px; }
+        h2 { color: #007d99; border-bottom: 2px solid #6a82fb; padding-bottom: 5px; }
+        .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        .card {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 20px 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            min-width: 0;
+            text-align: center;
+        }
+        .card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 10px auto;
+        }
+        .card h3 { margin-top: 0; }
+        .card h3 a { color: inherit; text-underline-offset: 3px; }
+        .speaker-info { margin: 16px 0; }
+        .speaker-info p { margin: 4px 0; }
+        .speaker-affiliation { color: #555; font-size: 0.875rem; line-height: 1.5; }
+        .speaker-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 16px 0;
+            padding: 0;
+            list-style: none;
+        }
+        .speaker-keywords li {
+            padding: 4px 10px;
+            border-radius: 16px;
+            background: #e8f3f6;
+            color: #245665;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .talk-button, .dialog-close {
+            border: 0;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font: inherit;
+            cursor: pointer;
+        }
+        .talk-button { display: block; margin: 16px auto 0; background: #007d99; color: white; }
+        .talk-button:hover { background: #00647a; }
+        .talk-dialog {
+            width: min(760px, calc(100% - 32px));
+            max-height: 85vh;
+            max-height: 85dvh;
+            margin: auto;
+            padding: 24px;
+            border: 0;
+            border-radius: 12px;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.25);
+            color: #333;
+            text-align: left;
+            overflow-y: auto;
+        }
+        .talk-dialog::backdrop { background: rgba(0,0,0,0.55); }
+        .talk-dialog form { margin: 0 0 16px; text-align: right; }
+        .dialog-close { background: #eee; color: #333; }
+        .dialog-close:hover { background: #ddd; }
+        .talk-dialog h2 { margin-top: 0; font-size: 1.25rem; }
+        body:has(.talk-dialog[open]) { overflow: hidden; }
+        .talk-title-en { color: #555; font-style: italic; }
+        .location-map { max-width: 560px; margin: 24px 0 0; }
+        .location-map a { display: block; }
+        .location-map img { display: block; width: 100%; height: auto; border-radius: 8px; }
+        .location-map figcaption { margin-top: 10px; color: #555; font-size: 0.875rem; }
+        @media (min-width: 640px) {
+            .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 640px) and (max-width: 959px) {
+            .card:last-child:nth-child(2n + 1) {
+                grid-column: 1 / -1;
+                width: calc((100% - 16px) / 2);
+                justify-self: center;
+            }
+        }
+        @media (min-width: 960px) {
+            .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .card:last-child:nth-child(3n + 1) { grid-column: 2; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-logos">
+            <img src="uai.png" alt="Universidad Adolfo Ibáñez" height="60">
+        </div>
+        <h1>Jornada UAI en Estadística y Ciencia de Datos 2026</h1>
+        <p><time datetime="2026-12-17">17 de diciembre de 2026</time> · 10:00 a 16:00 horas (horario provisional)</p>
+    </header>
+
+    <nav aria-label="Navegación de la jornada">
+        <a href="#speakers">Speakers</a>
+        <a href="#program">Programa</a>
+        <a href="#location">Ubicación</a>
+        <a href="#register">Inscripción</a>
+    </nav>
+
+    <main>
+        <section id="speakers">
+            <h2>Speakers y Abstracts</h2>
+            <div class="cards">
+                <article class="card">
+                    <h3><a href="https://medicina.udd.cl/icim/persona/juan-hormazabal/">Juan Hormazábal</a></h3>
+                    <img src="fotos/Juan-Hormazabal-Hantavirus-ICIM-500x500.jpg" alt="Juan Hormazábal" width="120" height="120">
+                    <div class="speaker-info">
+                        <p class="speaker-affiliation">Universidad del Desarrollo</p>
+                    </div>
+                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Juan Hormazábal">
+                        <li>Modelos predictivos</li>
+                        <li>Integración de datos</li>
+                        <li>Datos transcriptómicos</li>
+                        <li>Datos proteómicos</li>
+                        <li>Datos clínicos</li>
+                    </ul>
+                    <button class="talk-button" type="button" aria-haspopup="dialog" aria-controls="juan-talk">Título y abstract</button>
+                    <dialog class="talk-dialog" id="juan-talk" aria-labelledby="juan-talk-title">
+                        <form method="dialog">
+                            <button class="dialog-close" autofocus>Cerrar</button>
+                        </form>
+                        <h2 id="juan-talk-title">Firmas predictivas de severidad en la infección por hantavirus: mapeo de los determinantes del hospedero en el SCPH grave</h2>
+                        <p class="talk-title-en" lang="en">Building Predictive Signatures of Severity in Hantavirus Infection: Mapping the Host Determinants of Severe HCPS Disease</p>
+                        <p>El Síndrome Cardiopulmonar por Hantavirus (SCPH), causado en Chile por el virus Andes, es una zoonosis de elevada letalidad que evoluciona, en la mayoría de los casos, hacia cuadros clínicos graves. Dado que la patogénesis del SCPH depende principalmente de la respuesta inmune del hospedero, se caracterizaron células mononucleares de sangre periférica de una cohorte chilena de pacientes con SCPH. Mediante secuenciación masiva de RNA (bulk RNA-seq), se identificó un conjunto de genes cuya expresión temprana distingue a los pacientes que desarrollan enfermedad grave de aquellos con cursos leves. Estos genes constituyen la base para elaborar modelos predictivos de severidad basados en la respuesta del hospedero, con el propósito de generar una firma génica (<em lang="en">gene signature</em>) y descubrir nuevos blancos terapéuticos que conducen hacia cuadros clínicos severos. La integración de datos transcriptómicos, proteómicos y clínicos contribuirá a mejorar la implementación traslacional de estos enfoques en apoyo a la toma de decisiones clínicas.</p>
+                    </dialog>
+                </article>
+                <article class="card">
+                    <h3><a href="https://nnrivera.github.io/">Nicolás Rivera</a></h3>
+                    <img src="fotos/Nicolas_Rivera.webp" alt="Nicolás Rivera" width="120" height="120">
+                    <div class="speaker-info">
+                        <p class="speaker-affiliation">Universidad de Valparaíso</p>
+                    </div>
+                    <p>Título y abstract por confirmar.</p>
+                </article>
+                <article class="card">
+                    <h3><a href="https://cimfav.uv.cl/es/nosotros/investigadores?catid=11&amp;id=32&amp;view=article">Soledad Torres</a></h3>
+                    <img src="fotos/soledad_torres.webp" alt="Soledad Torres" width="120" height="120">
+                    <div class="speaker-info">
+                        <p class="speaker-affiliation">Universidad de Valparaíso</p>
+                    </div>
+                    <p>Título y abstract por confirmar.</p>
+                </article>
+                <article class="card">
+                    <h3>Francisca Molina</h3>
+                    <img src="fotos/Francisca_Molina.jpeg" alt="Francisca Molina" width="120" height="120" style="object-position: center top;">
+                    <div class="speaker-info">
+                        <p class="speaker-affiliation">Universidad Adolfo Ibáñez</p>
+                    </div>
+                    <p>Título y abstract por confirmar.</p>
+                </article>
+                <article class="card">
+                    <h3><a href="https://www.uai.cl/profesores/artesliberales/bernardo-broitman">Bernardo Broitman</a></h3>
+                    <img src="fotos/bernardo_broitman.jpeg" alt="Bernardo Broitman" width="120" height="120">
+                    <div class="speaker-info">
+                        <p class="speaker-affiliation">Universidad Adolfo Ibáñez</p>
+                    </div>
+                    <p>Título y abstract por confirmar.</p>
+                </article>
+                <article class="card">
+                    <h3><a href="https://www.pucv.cl/uuaa/clab/curso/raul-conejeros-risco">Raúl Conejeros Risco</a></h3>
+                    <img src="fotos/Raul%20Conejeros.jpg" alt="Raúl Conejeros Risco" width="120" height="120">
+                    <div class="speaker-info">
+                        <p class="speaker-affiliation">Pontificia Universidad Católica de Valparaíso</p>
+                    </div>
+                    <p>Título y abstract por confirmar.</p>
+                </article>
+                <article class="card">
+                    <h3><a href="https://www.mat.uc.cl/~mcastro/">Mauricio Castro</a></h3>
+                    <img src="fotos/mauricio-castro.jpg" alt="Mauricio Castro" width="120" height="120">
+                    <div class="speaker-info">
+                        <p class="speaker-affiliation">Pontificia Universidad Católica de Chile</p>
+                    </div>
+                    <p>Título y abstract por confirmar.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="program">
+            <h2>Programa</h2>
+            <p>Horario provisional: 10:00 a 16:00 horas. Programa de charlas por confirmar.</p>
+        </section>
+
+        <section id="organisers">
+            <h2>Organizadoras</h2>
+            <ul>
+                <li><strong>Tania Roa</strong> — Profesora asistente, Universidad Adolfo Ibáñez.</li>
+                <li><strong>Tamara Fernández</strong> — Profesora asistente, Universidad Adolfo Ibáñez.</li>
+            </ul>
+        </section>
+
+        <section id="location">
+            <h2>Ubicación</h2>
+            <p><strong>Edificio D · Sala D208</strong><br>Universidad Adolfo Ibáñez.</p>
+            <figure class="location-map">
+                <a href="fotos/mapa.jpg" target="_blank" rel="noopener" aria-label="Abrir la fotografía de los edificios de la UAI en tamaño completo en una nueva pestaña">
+                    <img src="fotos/mapa.jpg" alt="Patio de la UAI con los edificios A, B, C, D y E identificados. El edificio D está a la derecha." width="832" height="566" loading="lazy">
+                </a>
+                <figcaption><strong>Edificio D, a la derecha.</strong> La jornada se realizará en la sala D208. Haz clic en la imagen para ampliarla.</figcaption>
+            </figure>
+        </section>
+
+        <section id="register">
+            <h2>Inscripción</h2>
+            <p>Próximamente publicaremos la información de inscripción para la jornada 2026.</p>
+        </section>
+    </main>
+    <script>
+        document.querySelectorAll('.talk-button').forEach((button) => {
+            const dialog = document.getElementById(button.getAttribute('aria-controls'));
+            button.addEventListener('click', () => dialog.showModal());
+            dialog.addEventListener('click', (event) => {
+                if (event.target !== dialog) return;
+                const bounds = dialog.getBoundingClientRect();
+                if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                    event.clientY < bounds.top || event.clientY > bounds.bottom) {
+                    dialog.close();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
