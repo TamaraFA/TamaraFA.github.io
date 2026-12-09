@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jornada UAI en Estadística y Ciencia de Datos 2026. Speakers: Juan Hormazábal, Nicolás Rivera, Soledad Torres, Francisca Molina, Bernardo Broitman, Raúl Conejeros Risco y Mauricio Castro.">
+    <meta name="description" content="Jornada UAI en Estadística y Ciencia de Datos 2026. Speakers: Juan Hormazábal, Nicolás Rivera, Soledad Torres, Francisca Molina, Bernardo Broitman y Raúl Conejeros Risco.">
     <title>Jornada UAI en Estadística y Ciencia de Datos 2026</title>
     <style>
         * { box-sizing: border-box; }
@@ -24,6 +24,20 @@
         .header-logos img { height: 60px; max-width: 100%; object-fit: contain; }
         header h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); }
         header p { margin: 10px 0; font-size: 1.2rem; }
+        .register-button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 24px;
+            border-radius: 6px;
+            background: #007d99;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .register-button:hover { background: #00647a; }
+        .register-button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+        header .register-button { background: #fff; color: #00647a; }
+        header .register-button:hover { background: #e8f3f6; }
         nav {
             background: #eee;
             display: flex;
@@ -138,7 +152,8 @@
             <img src="uai.png" alt="Universidad Adolfo Ibáñez" height="60">
         </div>
         <h1>Jornada UAI en Estadística y Ciencia de Datos 2026</h1>
-        <p><time datetime="2026-12-17">17 de diciembre de 2026</time> · 10:00 a 16:00 horas (horario provisional)</p>
+        <p><time datetime="2026-12-17">17 de diciembre de 2026</time> · 10:00 a 16:00 horas</p>
+        <a class="register-button" href="https://forms.gle/MQ68DwZzuxYyBntG9">Inscríbete aquí</a>
     </header>
 
     <nav aria-label="Navegación de la jornada">
@@ -197,7 +212,21 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad Adolfo Ibáñez</p>
                     </div>
-                    <p>Título y abstract por confirmar.</p>
+                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Francisca Molina">
+                        <li>Análisis de supervivencia</li>
+                        <li lang="en">Random Survival Forests</li>
+                        <li>Log-rank ponderado combinado</li>
+                        <li>Riesgos cruzados</li>
+                        <li>Reglas de partición</li>
+                    </ul>
+                    <button class="talk-button" type="button" aria-haspopup="dialog" aria-controls="francisca-talk">Título y abstract</button>
+                    <dialog class="talk-dialog" id="francisca-talk" aria-labelledby="francisca-talk-title">
+                        <form method="dialog">
+                            <button class="dialog-close" autofocus>Cerrar</button>
+                        </form>
+                        <h2 id="francisca-talk-title" lang="en">Combined Weighted Log-Rank Splitting Rules for Random Survival Forests under Crossing Hazards</h2>
+                        <p lang="en">Random Survival Forests usually depend on the log-rank statistic to split their nodes, a statistic that is most powerful under proportional hazards and loses power when hazards cross. We adapt the combined weighted log-rank statistic of Ditzhaus and Friedrich (2020) as a splitting rule. Instead of a single weight function, the statistic combines several weighted log-rank statistics, so that it remains sensitive to differences between survival curves when the proportional hazards assumption fails. The resulting rules were implemented directly in the C engine of the randomForestSRC package and compared with the standard log-rank rule and with the L1 distance-based rule, an alternative already proposed in the literature. Our simulation study covers proportional, crossing and mixed hazard scenarios, with varying numbers of signal and noise covariates. Performance is measured by the integrated squared error of the estimated survival function, the integrated Brier score and a hazard-based concordance index. We also record which covariates the trees select at each depth. In crossing-hazard scenarios, the combined rules outperform both the log-rank and the L1 rules, while performance under proportional hazards remains comparable. An evaluation on real datasets is in progress.</p>
+                    </dialog>
                 </article>
                 <article class="card">
                     <h3><a href="https://www.uai.cl/profesores/artesliberales/bernardo-broitman">Bernardo Broitman</a></h3>
@@ -215,20 +244,12 @@
                     </div>
                     <p>Título y abstract por confirmar.</p>
                 </article>
-                <article class="card">
-                    <h3><a href="https://www.mat.uc.cl/~mcastro/">Mauricio Castro</a></h3>
-                    <img src="fotos/mauricio-castro.jpg" alt="Mauricio Castro" width="120" height="120">
-                    <div class="speaker-info">
-                        <p class="speaker-affiliation">Pontificia Universidad Católica de Chile</p>
-                    </div>
-                    <p>Título y abstract por confirmar.</p>
-                </article>
             </div>
         </section>
 
         <section id="program">
             <h2>Programa</h2>
-            <p>Horario provisional: 10:00 a 16:00 horas. Programa de charlas por confirmar.</p>
+            <p>Horario: 10:00 a 16:00 horas. Programa de charlas por confirmar.</p>
         </section>
 
         <section id="organisers">
@@ -252,7 +273,8 @@
 
         <section id="register">
             <h2>Inscripción</h2>
-            <p>Próximamente publicaremos la información de inscripción para la jornada 2026.</p>
+            <p>Completa el formulario para inscribirte en la jornada 2026.</p>
+            <a class="register-button" href="https://forms.gle/MQ68DwZzuxYyBntG9">Formulario de inscripción</a>
         </section>
     </main>
     <script>
