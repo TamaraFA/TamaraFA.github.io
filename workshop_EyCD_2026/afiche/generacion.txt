@@ -1,0 +1,6 @@
+Fondo creado con la herramienta integrada image_gen (sin CLI).
+Composición final: afiche.html, con textos y fotos originales del sitio.
+Exportación PNG: 2160 × 2700 píxeles. PDF con enlace de inscripción.
+
+Prompt del fondo:
+Use case: ads-marketing. Create a refined abstract background image for an academic statistics and data science conference poster. Portrait aspect ratio 4:5. Palette must use charcoal #1d1e20, deep teal #007d99, vivid cyan #00afd8, and very subtle lavender #6a82fb. Elegant scientific visualization aesthetic: delicate luminous point clouds, curving probability density lines and connected data points, flowing from lower left toward upper right, sophisticated understated mathematical art. Concentrate visual activity on the right third and upper-right, keep left two thirds very dark and quiet for white headline overlay. Top and bottom also dark. Flat graphic composition with depth from layered translucent curves, no mockup, no frame, no people, no letters, no words, no logos, no numbers, no QR code. This is a background only, all typography and portraits will be composed separately.
