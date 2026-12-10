@@ -205,7 +205,23 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad de Valparaíso</p>
                     </div>
-                    <p>Título y abstract por confirmar.</p>
+                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Soledad Torres">
+                        <li>Memoria larga</li>
+                        <li>Series de tiempo</li>
+                        <li>Movimiento browniano fraccionario</li>
+                        <li>Exponente de Hurst</li>
+                        <li>Estimación no paramétrica</li>
+                    </ul>
+                    <button class="talk-button" type="button" aria-haspopup="dialog" aria-controls="soledad-talk">Título y abstract</button>
+                    <dialog class="talk-dialog" id="soledad-talk" aria-labelledby="soledad-talk-title">
+                        <form method="dialog">
+                            <button class="dialog-close" autofocus>Cerrar</button>
+                        </form>
+                        <h2 id="soledad-talk-title">Procesos con memoria larga: cómo modelar y estimar lo que el pasado sigue afectando</h2>
+                        <p>Muchas series de tiempo (demanda, vibraciones de máquinas, tráfico de red, caudales) tienen memoria larga: lo que pasó hace tiempo sigue influyendo, y los modelos clásicos de ruido blanco subestiman ese riesgo. El movimiento browniano fraccionario captura esta persistencia con un solo número, el exponente de Hurst H (H = 1/2 no tiene memoria; H &gt; 1/2 tiene persistencia). Modelamos el proceso como una dinámica determinista b más ruido con memoria, y la pregunta central es cómo estimar b a partir de datos medidos cada Δt.</p>
+                        <p>La sorpresa es que el método más natural, mínimos cuadrados, falla para H &gt; 1/2 y entrega resultados que parecen razonables pero son erróneos. Presentamos tres alternativas: un estimador basado en la varianza de los residuos, uno basado en la regla de la cadena de Zähle y uno no paramétrico que no asume forma funcional para b.</p>
+                        <p>El resultado central es una transición de fase en H = 3/4: por debajo, la estimación mejora como en el caso clásico, y por encima converge más lento, de modo que con mucha memoria medir más seguido no siempre aporta más información. La lección práctica es que aplicar métodos estándar sin verificar sus supuestos es peligroso.</p>
+                    </dialog>
                 </article>
                 <article class="card">
                     <h3>Francisca Molina</h3>
