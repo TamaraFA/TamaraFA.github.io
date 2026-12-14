@@ -144,8 +144,14 @@
         .program-table thead th { font-size: 0.875rem; letter-spacing: 0.04em; }
         .program-table tbody tr + tr { border-top: 1px solid #e4ecef; }
         .program-table tbody th[scope="row"] { color: #425b64; font-weight: 500; font-size: 0.95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .program-table .program-block th { background: #e8f3f6; color: #00647a; border-top: 1px solid #c6dce3; padding-top: 14px; padding-bottom: 14px; }
-        .program-block-number { display: inline-block; margin-right: 10px; color: #526c76; font-size: 0.8rem; }
+        .program-session-natural { --session-bg: #f2faf7; --session-header: #d9efe6; --session-text: #1c5b49; --session-accent: #2b8065; --session-border: #c5e2d6; }
+        .program-session-methods { --session-bg: #f7f5fd; --session-header: #e9e1f7; --session-text: #543884; --session-accent: #8164ad; --session-border: #dcd1ef; }
+        .program-session-health { --session-bg: #fff9f1; --session-header: #f8e7d1; --session-text: #7a4a15; --session-accent: #ad742e; --session-border: #edd8bb; }
+        .program-table .program-session { background: var(--session-bg); }
+        .program-table .program-session tr + tr { border-color: var(--session-border); }
+        .program-table .program-session tr > th:first-child { box-shadow: inset 4px 0 var(--session-accent); }
+        .program-table .program-block th { background: var(--session-header); color: var(--session-text); border-top: 1px solid var(--session-border); padding-top: 14px; padding-bottom: 14px; }
+        .program-block-number { display: inline-block; margin-right: 10px; color: inherit; font-size: 0.8rem; }
         .program-speaker { display: block; margin-bottom: 5px; color: #153640; font-size: 1.05rem; }
         .program-title { display: block; color: #454e52; overflow-wrap: anywhere; }
         .program-note { display: block; margin-top: 5px; color: #647078; font-size: 0.875rem; font-style: italic; }
@@ -289,7 +295,6 @@
                             <button class="dialog-close" autofocus>Cerrar</button>
                         </form>
                         <h2 id="bernardo-talk-title">Variabilidad climática y abundancia larval de mejillones en el mar interior de Chiloé</h2>
-                        <p><em>Título provisional.</em></p>
                         <p>Chile es el mayor exportador mundial de mejillones y la producción está concentrada en los canales y fiordos del mar interior de Chiloé. Este socioecosistema depende totalmente de la colecta de larvas silvestres y reiterados eventos de escasez de larvas han impactado la continuidad del proceso productivo. Basado en estudios previos, hipotetizamos que la variabilidad ambiental, tanto local como a gran escala, podría informar los patrones futuros en la abundancia de semillas. Pusimos a prueba esta hipótesis analizando la relación instantánea y rezagada entre la concentración mensual de larvas en sitios de colecta alrededor del mar interior y la variabilidad ambiental representada por un índice local de temperatura y tres índices climáticos sobre un periodo de 12 años.</p>
                         <p>Detrás de una marcada estacionalidad, los máximos anuales en la densidad de larvas fueron muy sincrónicos entre sitios cercanos, con mayor persistencia de larvas competentes en algunos sitios. La temperatura local no se relacionó con el índice de El Niño (ENSO), pero sí con la Oscilación Decadal del Pacífico (PDO) con desfases de uno a cuatro meses; a su vez, ENSO, PDO y la temperatura local aportan información para anticipar la estructura espacial y temporal de la abundancia larval con relaciones significativas de hasta 6 meses. Nuestra prueba de hipótesis concluye que los procesos de gran escala, junto con la variabilidad local, podrían aportar información relevante para la sustentabilidad de la industria, destacando la importancia de los estudios de largo plazo y a gran escala, las bases de datos públicas y el vínculo con el socioecosistema.</p>
                     </dialog>
@@ -388,7 +393,7 @@
                     <tbody>
                         <tr class="program-break"><th scope="row">10:00–10:05</th><td>Bienvenida</td></tr>
                     </tbody>
-                    <tbody>
+                    <tbody class="program-session program-session-natural">
                         <tr class="program-block"><th colspan="2" scope="rowgroup"><span class="program-block-number">01</span>Inferencia en sistemas naturales</th></tr>
                         <tr>
                             <th scope="row">10:05–10:35</th>
@@ -400,13 +405,13 @@
                         </tr>
                         <tr>
                             <th scope="row">11:05–11:35</th>
-                            <td><strong class="program-speaker">Bernardo Broitman</strong><span class="program-title">Variabilidad climática y abundancia larval de mejillones en el mar interior de Chiloé</span><span class="program-note">Título provisional.</span></td>
+                            <td><strong class="program-speaker">Bernardo Broitman</strong><span class="program-title">Variabilidad climática y abundancia larval de mejillones en el mar interior de Chiloé</span></td>
                         </tr>
                     </tbody>
                     <tbody>
                         <tr class="program-break"><th scope="row">11:35–11:55</th><td>Café</td></tr>
                     </tbody>
-                    <tbody>
+                    <tbody class="program-session program-session-methods">
                         <tr class="program-block"><th colspan="2" scope="rowgroup"><span class="program-block-number">02</span>Teoría y metodología estadística</th></tr>
                         <tr>
                             <th scope="row">11:55–12:25</th>
@@ -424,7 +429,7 @@
                     <tbody>
                         <tr class="program-break"><th scope="row">13:25–14:25</th><td>Almuerzo</td></tr>
                     </tbody>
-                    <tbody>
+                    <tbody class="program-session program-session-health">
                         <tr class="program-block"><th colspan="2" scope="rowgroup"><span class="program-block-number">03</span>Supervivencia y datos biomédicos</th></tr>
                         <tr>
                             <th scope="row">14:25–14:55</th>
