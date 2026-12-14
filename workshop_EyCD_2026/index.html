@@ -274,7 +274,22 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Pontificia Universidad Católica de Valparaíso</p>
                     </div>
-                    <p>Título y abstract por confirmar.</p>
+                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Raúl Conejeros Risco">
+                        <li lang="en">Metabolic fluxes</li>
+                        <li lang="en">Flux balance analysis</li>
+                        <li lang="en">Maximum entropy</li>
+                    </ul>
+                    <button class="talk-button" type="button" aria-haspopup="dialog" aria-controls="raul-talk">Título y abstract</button>
+                    <dialog class="talk-dialog" id="raul-talk" aria-labelledby="raul-talk-title">
+                        <form method="dialog">
+                            <button class="dialog-close" autofocus>Cerrar</button>
+                        </form>
+                        <h2 id="raul-talk-title">Asignación de recursos metabólicos basados en el principio de máxima entropía</h2>
+                        <p>La biocatálisis involucra la transformación de compuestos químicos por el uso de catalizadores biológicos (enzimas) o por medio del uso de microorganismos que consumen estos compuestos y los transforman en productos que pueden ser de interés. Conocer los mecanismos de transformación, que involucran tanto degradación como síntesis, implica conocer las reglas que gobiernan el metabolismo microbiano y que finalmente determinan la velocidad de transformación de los compuestos intermediarios (flujos metabólicos). El sistema microbiano es un sistema autocatalítico en que una de las consecuencias es el incremento de la población microbiana.</p>
+                        <p>Conocer la distribución de flujos metabólicos permite establecer un modelo con base en estos flujos, relacionando los principios de la conservación de la masa y la energía con la manera en que estos recursos de transformación se distribuyen. Solo algunos valores de flujo pueden ser determinados experimentalmente, ya que solo es posible analizar una fracción de las concentraciones de las especies presentes en el sistema, por lo que se utilizan balances de masa para describir la variación de todas las concentraciones en el sistema metabólico. La aproximación más aceptada hasta ahora utiliza la metodología conocida como <span lang="en">Flux Balance Analysis</span> (FBA) que resulta en un modelo lineal y que asume que, como objetivo evolutivo, el sistema maximiza biomasa. La formulación resultante lleva a un problema de optimización lineal que no tiene una solución única y que abarca la faceta del politopo que determina el espacio de solución.</p>
+                        <p>Escoger una solución entre todas las posibles que generan el mismo valor del objetivo del problema lleva a sesgo, ya sea por el set de solución escogido, o por la implementación del método simplex utilizada. Esto resulta problemático, ya que diferentes implementaciones pueden arrojar soluciones distintas, lo cual no solo afecta a la reproducibilidad, sino que también puede generar resultados contradictorios; por ejemplo, dos implementaciones algorítmicas podrían predecir flujos a través de rutas mutuamente excluyentes.</p>
+                        <p>El trabajo realizado por el grupo se ha centrado en la determinación de la asignación de los recursos celulares en base al principio de máxima entropía, de manera que la asignación de flujos resultantes sea coherente con la información experimental disponible y con el menor sesgo posible. Finalmente, dado que el objetivo del problema es convexo, la formulación resulta en una solución única.</p>
+                    </dialog>
                 </article>
                 <article class="card">
                     <h3><a href="https://github.com/Valeria-Leiva">Valeria Leiva</a></h3>
