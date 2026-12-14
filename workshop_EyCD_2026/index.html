@@ -234,7 +234,21 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad de Valparaíso</p>
                     </div>
-                    <p>Título y abstract por confirmar.</p>
+                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Nicolás Rivera">
+                        <li lang="en">Coloured noise</li>
+                        <li lang="en">Statistical inference</li>
+                        <li lang="en">Fractional models</li>
+                    </ul>
+                    <button class="talk-button" type="button" aria-haspopup="dialog" aria-controls="nicolas-talk">Título y abstract</button>
+                    <dialog class="talk-dialog" id="nicolas-talk" aria-labelledby="nicolas-talk-title">
+                        <form method="dialog">
+                            <button class="dialog-close" autofocus>Cerrar</button>
+                        </form>
+                        <h2 id="nicolas-talk-title" lang="en">Statistical inference under coloured noise: possibilities and limits</h2>
+                        <p lang="en">Coloured noise arises across the sciences, but its implications for statistical inference depend on more than a spectral slope. Temporal dependence, observation length and initial conditions can all affect what can be learned from a single trajectory.</p>
+                        <p lang="en">This talk explores estimation and uncertainty quantification in the presence of persistent noise, with particular attention to inference for a constant mean. Through mathematical results and numerical examples, we examine when increasing the observation horizon improves estimation, when familiar procedures become unreliable, and how assumptions about the noise influence the conclusions. Fractional models provide a setting for investigating these questions near the boundary between stationary and nonstationary behaviour.</p>
+                        <p lang="en">The emphasis is on the relationship between theoretical guarantees and finite-sample performance, highlighting both opportunities for valid inference and limitations that remain hidden behind a simple description of noise colour.</p>
+                    </dialog>
                 </article>
                 <article class="card">
                     <h3><a href="https://cimfav.uv.cl/es/nosotros/investigadores?catid=11&amp;id=32&amp;view=article">Soledad Torres</a></h3>
@@ -419,7 +433,7 @@
                         </tr>
                         <tr>
                             <th scope="row">12:25–12:55</th>
-                            <td><strong class="program-speaker">Nicolás Rivera</strong><span class="program-note">Título por confirmar.</span></td>
+                            <td><strong class="program-speaker">Nicolás Rivera</strong><span class="program-title" lang="en">Statistical inference under coloured noise: possibilities and limits</span></td>
                         </tr>
                         <tr>
                             <th scope="row">12:55–13:25</th>
