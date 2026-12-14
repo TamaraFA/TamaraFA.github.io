@@ -399,7 +399,21 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad Adolfo Ibáñez</p>
                     </div>
-                    <p>Título y abstract por confirmar.</p>
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Moreno Bevilacqua">
+                        <li lang="en">Spatial data</li>
+                        <li lang="en">Composite likelihood</li>
+                        <li lang="en">NN thinning</li>
+                    </ul>
+                    <button class="talk-button" type="button" aria-haspopup="dialog" aria-controls="moreno-talk">Título y abstract</button>
+                    <dialog class="talk-dialog" id="moreno-talk" aria-labelledby="moreno-talk-title">
+                        <form method="dialog">
+                            <button class="dialog-close" autofocus>Cerrar</button>
+                        </form>
+                        <h2 id="moreno-talk-title" lang="en">Fast Stochastic Nearest Neighbor Pairwise Composite Likelihood for Massive Spatial Datasets</h2>
+                        <p lang="en">Weighted pairwise composite likelihoods based on nearest-neighbor (NN) pairs provide a scalable alternative to full likelihood inference for spatial random fields, but can remain expensive when moderately large NN neighborhoods are needed. We propose a stochastic acceleration that constructs the deterministic NN candidate graph and evaluates only a randomized subset of its pairwise contributions.</p>
+                        <p lang="en">We consider two thinning designs: Bernoulli thinning, which controls the retained-pair budget in expectation, and fixed-budget thinning, which enforces an exact budget through target-wise sampling without replacement. Simulation studies for Matérn covariance models suggest that, in the settings considered, retaining two pairs per observation provides a stable statistical–computational compromise. The stochastic NN pairwise estimators provide a faster alternative to a Vecchia-type Gaussian approximation when substantial reductions in covariance-fitting time are desired and a modest loss of efficiency is acceptable. This trade-off is especially favorable for the mean, scale, and sill parameters, while the main efficiency loss is concentrated on smoothness estimation.</p>
+                        <p lang="en">In an application to July average temperature over the western–central United States, based on 2.5 million WorldClim observations, the proposed estimators achieve predictive accuracy essentially indistinguishable from the Vecchia benchmark, with substantially shorter covariance-fitting time.</p>
+                    </dialog>
                 </article>
             </div>
         </section>
@@ -450,7 +464,7 @@
                         </tr>
                         <tr>
                             <th scope="row">12:55–13:25</th>
-                            <td><strong class="program-speaker">Moreno Bevilacqua</strong><span class="program-note">Título por confirmar.</span></td>
+                            <td><strong class="program-speaker">Moreno Bevilacqua</strong><span class="program-title" lang="en">Fast Stochastic Nearest Neighbor Pairwise Composite Likelihood for Massive Spatial Datasets</span></td>
                         </tr>
                     </tbody>
                     <tbody>
