@@ -66,6 +66,8 @@
         h2 { color: #007d99; border-bottom: 2px solid #6a82fb; padding-bottom: 5px; }
         .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .card {
+            display: flex;
+            flex-direction: column;
             background: #fafafa;
             border-radius: 10px;
             padding: 20px 12px;
@@ -88,19 +90,29 @@
         .speaker-affiliation { color: #555; font-size: 0.875rem; line-height: 1.5; }
         .speaker-keywords {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            flex-wrap: nowrap;
+            flex-shrink: 0;
+            align-items: flex-start;
             gap: 6px;
-            margin: 16px 0;
+            height: 40px;
+            margin: auto 0 0;
             padding: 0;
             list-style: none;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
         }
+        .speaker-keywords:focus-visible { outline: 2px solid #007d99; outline-offset: 3px; }
+        .speaker-keywords li:first-child { margin-left: auto; }
+        .speaker-keywords li:last-child { margin-right: auto; }
         .speaker-keywords li {
-            padding: 4px 10px;
+            flex: 0 0 auto;
+            white-space: nowrap;
+            padding: 4px 8px;
             border-radius: 16px;
             background: #e8f3f6;
             color: #245665;
-            font-size: 0.875rem;
+            font-size: 0.8125rem;
             line-height: 1.5;
         }
         .talk-button, .dialog-close {
@@ -111,6 +123,7 @@
             cursor: pointer;
         }
         .talk-button { display: block; margin: 16px auto 0; background: #007d99; color: white; }
+        .card > .talk-button { margin-top: 8px; }
         .talk-button:hover { background: #00647a; }
         .talk-dialog {
             width: min(760px, calc(100% - 32px));
@@ -213,7 +226,7 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad del Desarrollo</p>
                     </div>
-                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Juan Hormazábal">
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Juan Hormazábal">
                         <li lang="en">Prediction</li>
                         <li lang="en">Multi-omics</li>
                         <li lang="en">Clinical data</li>
@@ -234,7 +247,7 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad de Valparaíso</p>
                     </div>
-                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Nicolás Rivera">
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Nicolás Rivera">
                         <li lang="en">Coloured noise</li>
                         <li lang="en">Statistical inference</li>
                         <li lang="en">Fractional models</li>
@@ -256,7 +269,7 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad de Valparaíso</p>
                     </div>
-                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Soledad Torres">
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Soledad Torres">
                         <li lang="en">Long memory</li>
                         <li lang="en">Time series</li>
                         <li lang="en">Inference</li>
@@ -278,7 +291,7 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad Adolfo Ibáñez</p>
                     </div>
-                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Francisca Molina">
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Francisca Molina">
                         <li lang="en">Random survival forests</li>
                         <li lang="en">Log-rank</li>
                         <li lang="en">Crossing hazards</li>
@@ -298,7 +311,7 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad Adolfo Ibáñez</p>
                     </div>
-                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Bernardo Broitman">
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Bernardo Broitman">
                         <li lang="en">Mussel larvae</li>
                         <li lang="en">Climate variability</li>
                         <li lang="en">Time series</li>
@@ -319,7 +332,7 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Pontificia Universidad Católica de Valparaíso</p>
                     </div>
-                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Raúl Conejeros Risco">
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Raúl Conejeros Risco">
                         <li lang="en">Metabolic fluxes</li>
                         <li lang="en">Flux balance analysis</li>
                         <li lang="en">Maximum entropy</li>
@@ -342,7 +355,7 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Universidad de los Andes</p>
                     </div>
-                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Valeria Leiva">
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Valeria Leiva">
                         <li lang="en">Breast cancer</li>
                         <li lang="en">Elastic Net Cox</li>
                         <li lang="en">Genomics</li>
@@ -364,7 +377,7 @@
                     <div class="speaker-info">
                         <p class="speaker-affiliation">Pontificia Universidad Católica de Valparaíso</p>
                     </div>
-                    <ul class="speaker-keywords" aria-label="Palabras clave de la charla de Natalia Bahamonde">
+                    <ul class="speaker-keywords" tabindex="0" aria-label="Palabras clave de la charla de Natalia Bahamonde">
                         <li lang="en">Exoplanets</li>
                         <li lang="en">Stellar metallicity</li>
                         <li lang="en">Bayesian models</li>
