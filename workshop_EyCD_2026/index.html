@@ -132,6 +132,32 @@
         .talk-dialog h2 { margin-top: 0; font-size: 1.25rem; }
         body:has(.talk-dialog[open]) { overflow: hidden; }
         .talk-title-en { color: #555; font-style: italic; }
+        .program-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin: 20px 0; }
+        .program-summary p { margin: 0; color: #555; }
+        .program-hours { padding: 7px 14px; border-radius: 20px; background: #e8f3f6; color: #00647a; font-weight: 700; white-space: nowrap; }
+        .program-table-wrap { border: 1px solid #d5e3e8; border-radius: 12px; overflow: hidden; }
+        .program-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; line-height: 1.5; }
+        .program-table caption { padding: 16px 20px; background: #f5f9fa; color: #425b64; text-align: left; font-size: 0.95rem; }
+        .program-table .time-column { width: 160px; }
+        .program-table th, .program-table td { padding: 17px 22px; vertical-align: top; }
+        .program-table thead { background: #153640; color: #fff; }
+        .program-table thead th { font-size: 0.875rem; letter-spacing: 0.04em; }
+        .program-table tbody tr + tr { border-top: 1px solid #e4ecef; }
+        .program-table tbody th[scope="row"] { color: #425b64; font-weight: 500; font-size: 0.95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .program-table .program-block th { background: #e8f3f6; color: #00647a; border-top: 1px solid #c6dce3; padding-top: 14px; padding-bottom: 14px; }
+        .program-block-number { display: inline-block; margin-right: 10px; color: #526c76; font-size: 0.8rem; }
+        .program-speaker { display: block; margin-bottom: 5px; color: #153640; font-size: 1.05rem; }
+        .program-title { display: block; color: #454e52; overflow-wrap: anywhere; }
+        .program-note { display: block; margin-top: 5px; color: #647078; font-size: 0.875rem; font-style: italic; }
+        .program-table .program-break { background: #f5f9fa; border-top: 1px solid #d5e3e8; color: #425b64; }
+        @media (max-width: 639px) {
+            .program-table .time-column { width: 102px; }
+            .program-table th, .program-table td { padding: 14px 12px; }
+            .program-table caption { padding: 14px 12px; }
+            .program-table tbody th[scope="row"] { font-size: 0.8rem; }
+            .program-speaker { font-size: 1rem; }
+            .program-title { font-size: 0.9rem; }
+        }
         .location-map { max-width: 560px; margin: 24px 0 0; }
         .location-map a { display: block; }
         .location-map img { display: block; width: 100%; height: auto; border-radius: 8px; }
@@ -348,7 +374,76 @@
 
         <section id="program">
             <h2>Programa</h2>
-            <p>Horario: 10:00 a 16:00 horas. Programa de charlas por confirmar.</p>
+            <div class="program-summary">
+                <span class="program-hours">10:00–16:00</span>
+                <p>25 minutos de exposición + 5 de preguntas por charla.</p>
+            </div>
+            <div class="program-table-wrap">
+                <table class="program-table">
+                    <caption>17 de diciembre de 2026 · Campus Viña del Mar · Sala D208</caption>
+                    <colgroup><col class="time-column"><col></colgroup>
+                    <thead>
+                        <tr><th scope="col">Horario</th><th scope="col">Charla / actividad</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="program-break"><th scope="row">10:00–10:05</th><td>Bienvenida</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr class="program-block"><th colspan="2" scope="rowgroup"><span class="program-block-number">01</span>Inferencia en sistemas naturales</th></tr>
+                        <tr>
+                            <th scope="row">10:05–10:35</th>
+                            <td><strong class="program-speaker">Natalia Bahamonde</strong><span class="program-title">¿Más metales, menos planetas? Lo que existe y lo que alcanzamos a ver</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">10:35–11:05</th>
+                            <td><strong class="program-speaker">Raúl Conejeros Risco</strong><span class="program-title">Asignación de recursos metabólicos basados en el principio de máxima entropía</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">11:05–11:35</th>
+                            <td><strong class="program-speaker">Bernardo Broitman</strong><span class="program-title">Variabilidad climática y abundancia larval de mejillones en el mar interior de Chiloé</span><span class="program-note">Título provisional.</span></td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr class="program-break"><th scope="row">11:35–11:55</th><td>Café</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr class="program-block"><th colspan="2" scope="rowgroup"><span class="program-block-number">02</span>Teoría y metodología estadística</th></tr>
+                        <tr>
+                            <th scope="row">11:55–12:25</th>
+                            <td><strong class="program-speaker">Soledad Torres</strong><span class="program-title">Procesos con memoria larga: cómo modelar y estimar lo que el pasado sigue afectando</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">12:25–12:55</th>
+                            <td><strong class="program-speaker">Nicolás Rivera</strong><span class="program-note">Título por confirmar.</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">12:55–13:25</th>
+                            <td><strong class="program-speaker">Moreno Bevilacqua</strong><span class="program-note">Título por confirmar.</span></td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr class="program-break"><th scope="row">13:25–14:25</th><td>Almuerzo</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr class="program-block"><th colspan="2" scope="rowgroup"><span class="program-block-number">03</span>Supervivencia y datos biomédicos</th></tr>
+                        <tr>
+                            <th scope="row">14:25–14:55</th>
+                            <td><strong class="program-speaker">Francisca Molina</strong><span class="program-title" lang="en">Combined Weighted Log-Rank Splitting Rules for Random Survival Forests under Crossing Hazards</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">14:55–15:25</th>
+                            <td><strong class="program-speaker">Valeria Leiva</strong><span class="program-title" lang="en">Beyond Histology: Uncovering Breast Cancer-Specific Survival Signatures and Age-Related Risk Patterns via Elastic Net Cox Regression</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">15:25–15:55</th>
+                            <td><strong class="program-speaker">Juan Hormazábal</strong><span class="program-title">Firmas predictivas de severidad en la infección por hantavirus: mapeo de los determinantes del hospedero en el SCPH grave</span></td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr class="program-break"><th scope="row">15:55–16:00</th><td>Cierre</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section id="organisers">
