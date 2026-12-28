@@ -28,7 +28,7 @@ function createMath4AIScheduler() {
     const pairs=new Set();
     for (const a of affinities) {
       if (!ids.has(a.a)||!ids.has(a.b)||a.a===a.b||pairs.has(key(a.a,a.b)) ||
-          !['unknown','none','partial','strong','hard'].includes(a.level)) throw Error('Afinidad inválida o repetida.');
+          !['unknown','none','partial','medium','strong','hard'].includes(a.level)) throw Error('Afinidad inválida o repetida.');
       pairs.add(key(a.a,a.b));
     }
   }
@@ -94,7 +94,7 @@ function createMath4AIScheduler() {
     }
     for (const a of affinities) {
       if (a.level==='hard') hard.add(key(a.a,a.b));
-      if (a.level==='partial'||a.level==='strong') soft.set(key(a.a,a.b),a.level==='strong'?3:1);
+      if (['partial','medium','strong'].includes(a.level)) soft.set(key(a.a,a.b),a.level==='strong'?3:a.level==='medium'?2:1);
     }
     return {hard,soft,personal};
   }
@@ -110,7 +110,7 @@ function createMath4AIScheduler() {
       if(!m)continue;
       const k=key(a.session,b.session), level=levels.get(k)||'unknown';
       if(level==='unknown')unknownMinutes+=m;
-      const weight=level==='strong'?3:level==='partial'?1:0;
+      const weight=level==='strong'?3:level==='medium'?2:level==='partial'?1:0;
       if(weight) {total+=weight*m;pairs.set(k,{pair:k,level,minutes:(pairs.get(k)?.minutes||0)+m,weight});}
     }
     return {total,unknownMinutes,pairs:[...pairs.values()]};
