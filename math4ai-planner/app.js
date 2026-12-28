@@ -158,7 +158,7 @@
     if(p.metrics.pairs.length)html+='<details><summary>Competencia temática residual de esta propuesta</summary><ul>'+p.metrics.pairs.map(x=>`<li>${x.pair.split('|').map(id=>esc(labels.get(id).label)).join(' ↔ ')}: ${x.minutes} minutos, peso ${x.weight}.</li>`).join('')+'</ul></details>';
     html+=`<div class="tabs view-tabs" role="group" aria-label="Formato del horario"><button class="secondary" data-view="daily">Vista 1 · Por día</button><button class="secondary" data-view="week">Vista 2 · Semana horizontal</button></div><p class="hint">Misma propuesta, dos vistas. Pasa el cursor, enfoca con Tab o toca una sesión para ver su ficha; Escape la cierra. Los temas con * son provisionales. Horas de Santiago.</p><div id="week-view">${renderWeek(r,p,c,labels)}</div><div id="daily-view">`;
     for(let day=0;day<5;day++) {
-      html+=`<div class="day"><h3>${E.DAYS[day]} de abril</h3>`;
+      html+=`<div class="day"><h3>${E.DAYS[day]} de abril${day===4&&c.fridayEnd?' · Fin: '+time(E.dayEnd(c,4)):''}</h3>`;
       if(!r.calendar.active.includes(day)){
         html+='<div class="free">Día libre · sin programación científica</div>';
         if(day===3)html+=`<p class="notice">19:00–${time(1140+c.dinnerMinutes)} · Cena del congreso. Duración provisional.</p>`;
@@ -204,7 +204,8 @@
     for(let day=0;day<5;day++) {
       html+=`<div class="week-day ${!r.calendar.active.includes(day)?'week-free':''}" aria-label="${esc(E.DAYS[day])}">`;
       if(!r.calendar.active.includes(day))html+='<div class="free-label">Día libre<br><small>Sin programación científica</small></div>';
-      for(const e of r.calendar.common.filter(e=>e.day===day))html+=`<div class="week-event common ${e.type}" style="${position(e)}" title="${esc(e.label)} · ${time(e.start)}–${time(e.end)}"><strong>${esc(({plenary:'Plenaria',coffee:'Coffee break',transfer:'Cambio de sala',dinner:'Cena del congreso',lunch:'Almuerzo',registration:'Registro',closing:'Cierre',posters:'Pósteres'})[e.type]||e.label)}</strong>${e.end-e.start>=30?`<small>${time(e.start)}–${time(e.end)}</small>`:''}</div>`;
+      for(const e of r.calendar.common.filter(e=>e.day===day))html+=`<div class="week-event common ${e.type}" style="${position(e)}" title="${esc(e.label)} · ${time(e.start)}–${time(e.end)}"><strong>${esc(({plenary:'Plenaria',coffee:'Coffee break',transfer:'Cambio de sala',dinner:'Cena del congreso',lunch:'Almuerzo',registration:'Registro',posters:'Pósteres'})[e.type]||e.label)}</strong>${e.end-e.start>=30?`<small>${time(e.start)}–${time(e.end)}</small>`:''}</div>`;
+      if(day===4&&c.fridayEnd&&r.calendar.active.includes(day))html+=`<div class="week-event day-end" style="${position({start:E.dayEnd(c,4),end})}">Fin del viernes · ${time(E.dayEnd(c,4))}</div>`;
       for(const a of p.assignments.filter(a=>a.day===day)) {
         const s=labels.get(a.session),colors=themeColors[s.theme]||themeColors.Desconocido;
         html+=`<button type="button" class="week-event week-session" data-assignment="${esc(a.id)}" style="${position(a)}left:calc(${(a.room-1)*100/c.rooms}% + 2px);width:calc(${100/c.rooms}% - 4px);border-color:${colors[0]};background:${colors[1]}" aria-label="${esc(s.label)}, ${esc(E.DAYS[day])}, sala ${a.room}, ${time(a.start)} a ${time(a.end)}${s.topic_status?', tema provisional':''}"><small>Sala ${a.room}${a.parts>1?` · ${a.part}/${a.parts}`:''}</small><strong>${esc(compactLabels[s.id]||s.label)}${s.topic_status?' *':''}</strong><small>${time(a.start)}–${time(a.end)}</small></button>`;

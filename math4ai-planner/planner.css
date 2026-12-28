@@ -4,4 +4,6 @@
 
 .model-intro .technical{grid-column:2;grid-row:1;align-self:start}.model-intro .fixed-rules{grid-column:1;grid-row:1}.technical h3:not(:first-child){margin-top:22px}.quick-start{margin:8px 0;padding-left:22px}.objective{margin:18px 0;font-size:1.2em}@media(max-width:800px){.model-intro .technical,.model-intro .fixed-rules{grid-column:auto;grid-row:auto}}
 
-.registration{background:#e2f0fa;color:#154b6c}.closing{background:#e9e2f4;color:#483263}.posters{background:#fce6d7;color:#6a4027}.week-event.free{padding:8px;background:#edf4ef;color:#38514c}
+.registration{background:#e2f0fa;color:#154b6c}.posters{background:#fce6d7;color:#6a4027}.week-event.free{padding:8px;background:#edf4ef;color:#38514c}
+
+.week-event.day-end{left:2px;right:2px;background:#eef0f3;color:#516474;padding:8px}
