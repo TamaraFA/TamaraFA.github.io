@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Math4AI · Laboratorio de horarios</title><link rel="stylesheet" href="planner.css">
+<script defer src="data.js"></script><script defer src="engine.js"></script><script defer src="state.js"></script><script defer src="app.js"></script></head>
+<body><main>
+<header><p class="eyebrow">MATH4AI · 12–16 ABRIL 2027</p><h1>Laboratorio de horarios</h1><p>Explora alternativas con un día libre, plenarias comunes y sesiones que eviten competir por el mismo público.</p><span class="badge">Borrador de trabajo · datos por confirmar</span></header>
+<section aria-labelledby="rules-title"><h2 id="rules-title">Reglas fijas y método</h2>
+<p>Estas reglas se aplican a todas las propuestas y no tienen un control para desactivarlas. Los valores ajustables aparecen en la sección siguiente.</p>
+<div class="model-intro"><div><h3>Restricciones no parametrizadas</h3><ul>
+<li><strong>Semana:</strong> 12–16 de abril de 2027, hora de Santiago; exactamente un día sin actividad científica y cuatro días activos.</li>
+<li><strong>Charlas de 30 minutos</strong>, incluidas preguntas. Se asignan todas, una sola vez, en partes equilibradas de cada sesión y en orden cronológico. No se fija el orden individual de los ponentes.</li>
+<li><strong>Bloques sincronizados:</strong> cada parte empieza al inicio de un bloque. Sólo se asigna una parte por sala y bloque; si termina antes, el hueco restante no se rellena automáticamente.</li>
+<li><strong>Sin dobles reservas:</strong> no pueden coincidir dos actividades en una sala, dos partes de la misma sesión ni sesiones con participantes conocidos en común. Se reserva a cada participante durante todas las partes de su sesión.</li>
+<li><strong>Actividades comunes:</strong> plenarias, almuerzo y pausas excluyen sesiones paralelas. Máximo dos plenarias por día activo; se cubren primero las mañanas y después las tardes.</li>
+<li><strong>Pausas y cambios de sala:</strong> las pausas deben permitir el traslado. Se reparten entre mañana y tarde, con la adicional por la mañana; la primera de cada media jornada con plenaria va tras ella.</li>
+<li><strong>Afinidades X:</strong> se prohíbe su coincidencia. La clasificación de cada pareja sí se puede editar en la matriz. Los pesos 1 y 3 penalizan, pero permiten, coincidencias; «?» se informa por separado.</li>
+<li><strong>Cena:</strong> jueves 15 a las 19:00, incluso si es el día libre científico. El programa del jueves termina antes, dejando el traslado configurado; la duración de la cena sí es editable.</li>
+<li><strong>Alternativas distintas:</strong> deben cambiar de bloque temporal al menos tres partes entre propuestas, o todas si hay menos de tres. Cambiar sólo de sala no cuenta.</li>
+</ul></div><div class="technical"><h3>¿Cómo se optimiza?</h3>
+<p><strong>Esta versión usa búsqueda combinatoria con retroceso y poda; no programación lineal.</strong> Primero construye una rejilla de plenarias, pausas y bloques. Después prueba asignaciones de las partes de las sesiones, descartando las que incumplen restricciones.</p>
+<p>Busca reducir la suma de <strong>minutos de solapamiento × peso de afinidad</strong> de cada pareja (1 o 3). Si la penalización incremental empata, prueba primero jornadas y bloques menos cargados; no garantiza un equilibrio óptimo.</p>
+<p>La búsqueda tiene un límite de 50.000 nodos y aproximadamente 1,8 segundos por alternativa. Cada salida pasa una validación independiente. Se entregan propuestas factibles para estas reglas, sin certificar el mejor horario global; las horas de las pausas y la división de sesiones quedan fijadas antes de buscar.</p>
+<p class="hint">Una futura formulación de programación lineal entera mixta o de restricciones permitiría ampliar el modelo. Este HTML calcula localmente en JavaScript, sin servidor.</p>
+</div></div></section>
+<section aria-labelledby="saved-title"><h2 id="saved-title">Tu escenario</h2>
+<p>Se guarda automáticamente en este navegador: parámetros, afinidades, cantidades y propuestas vigentes. Cada visitante trabaja por separado. Exporta un JSON para conservar versiones o pasar a otro computador; importar reemplaza el escenario actual.</p>
+<div class="actions"><button type="button" class="secondary" id="export-scenario">Exportar escenario · JSON</button><button type="button" class="secondary" id="import-scenario">Importar escenario · JSON</button><input type="file" id="scenario-file" accept=".json,application/json" hidden></div>
+<p id="storage-status" class="hint" role="status">Preparando guardado local…</p><p id="import-status" role="status" aria-live="polite"></p>
+<p class="hint">Borrar los datos del navegador elimina el guardado local. El archivo JSON sirve como respaldo. Los borradores incompletos se conservan, pero necesitan parámetros válidos para calcular.</p></section>
+<section aria-labelledby="config-title"><h2 id="config-title">1. Configura el escenario</h2>
+<form id="parameters"><div class="controls">
+<label>Salas paralelas<input name="rooms" type="number" min="1" max="6" value="3" required></label>
+<label>Plenarias en total<input name="plenaries" type="number" min="1" max="8" value="8" required></label>
+<label>Minutos por plenaria<select name="plenaryMinutes"><option value="45">45 minutos</option><option value="60" selected>60 minutos</option></select></label>
+<label>Día completo libre<select name="freeDay"><option value="0">Lunes 12</option><option value="1">Martes 13</option><option value="2" selected>Miércoles 14</option><option value="3">Jueves 15</option><option value="4">Viernes 16</option></select></label>
+<label>Coffee breaks por día activo<input name="coffees" type="number" min="0" max="4" value="2" required></label>
+<label>Minutos por coffee break<select name="coffeeMinutes"><option value="15">15 minutos</option><option value="30" selected>30 minutos</option><option value="45">45 minutos</option></select></label>
+<label>Traslado sin coffee break<select name="transfer"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="15" selected>15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option></select></label>
+<label>Máximo de charlas por bloque<select name="blockTalks"><option value="3">3 charlas · hasta 90 min</option><option value="4" selected>4 charlas · hasta 120 min</option></select></label>
+<label>Inicio de jornada<input name="start" type="time" value="09:00" step="900" required></label>
+<label>Inicio del almuerzo<input name="lunchStart" type="time" value="12:30" step="900" required></label>
+<label>Fin del almuerzo<input name="lunchEnd" type="time" value="14:00" step="900" required></label>
+<label>Fin de jornada<input name="end" type="time" value="18:00" step="900" required></label>
+<label>Cena jueves 19:00 · duración<select name="dinnerMinutes"><option value="90">90 minutos (supuesto)</option><option value="120" selected>2 horas (supuesto)</option><option value="180">3 horas (supuesto)</option></select></label>
+<label>Propuestas a buscar<input name="alternatives" type="number" value="3" min="1" max="5" required></label>
+<label>Semilla de búsqueda<input name="seed" type="number" value="42" min="0" max="2147483646" required></label>
+</div><p class="hint">Horas de Santiago. Cada charla ocupa 30 minutos, incluidas preguntas. El coffee break incluye el traslado. Las plenarias se distribuyen primero por las mañanas y después por las tardes; con ocho hay dos en cada día activo. La cena del jueves 15 es fija a las 19:00, incluso si ese día se elige libre de programación científica.</p>
+<div class="actions"><button type="submit" id="generate">Generar propuestas</button><button type="button" id="cancel" class="secondary" disabled>Detener</button><button type="button" id="reset" class="secondary">Restablecer datos iniciales</button></div></form></section>
+<section aria-labelledby="data-title"><h2 id="data-title">2. Revisa sesiones y afinidades</h2>
+<p class="notice">Las cantidades incompletas se completan con supuestos editables. Las afinidades proceden de títulos y temas provisionales; faltan los resúmenes de las charlas. Tamara Fernández: alineamiento en IA, por indicación de la organización. Pablo Musé: visión e imágenes, inferido de los perfiles de los participantes. Ambos temas están por confirmar.</p>
+<details><summary>Sesiones, cantidades y procedencia</summary><div class="scroll"><table id="sessions"><thead><tr><th scope="col">Sesión</th><th scope="col">Charlas</th><th scope="col">Tema provisional</th><th scope="col">Procedencia / supuesto</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>Afinidades entre sesiones · editar matriz</summary><p><strong>X</strong> = no coincidir; <strong>3</strong> = afinidad alta; <strong>1</strong> = parcial; <strong>0</strong> = par revisado sin conflicto; <strong>?</strong> = desconocida. Las afinidades 1 y 3 penalizan minutos de coincidencia. «?» no significa que el par sea compatible.</p><p class="hint">Los conflictos de participantes conocidos se impiden aunque edites la afinidad temática. La matriz es simétrica; se edita sólo su mitad superior. Las X iniciales son propuestas revisables, no decisiones del comité.</p><div class="scroll" id="matrix"></div><div id="session-key" class="key"></div></details>
+</section>
+<section aria-labelledby="results-title"><h2 id="results-title">3. Compara las propuestas</h2><p id="status" role="status" aria-live="polite">Preparando el escenario inicial…</p><div id="results"></div></section>
+<footer><strong>Alcance del borrador.</strong> Se asignan bloques de sesiones; no el orden individual de las charlas. Las plenarias son espacios por asignar: ocho espacios no son ocho confirmaciones. No se han incorporado viajes, horarios personales, capacidades reales, pósteres, mesa redonda ni ceremonias. Una propuesta válida aquí satisface sólo los datos y reglas de este escenario. Descargar conserva parámetros y resultados; los cambios en la página no modifican la planilla original.</footer>
+</main></body></html>
