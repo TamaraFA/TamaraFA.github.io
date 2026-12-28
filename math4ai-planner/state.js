@@ -3,7 +3,8 @@ function createMath4AIState(D,E) {
   'use strict';
   const FORMAT='math4ai-scenario',VERSION=1,MAX_BYTES=3*1024*1024;
   const times=new Set(['start','end','lunchStart','lunchEnd']);
-  const choices={plenaryMinutes:[45,60],coffeeMinutes:[15,30,45],transfer:[5,10,15,20,30],blockTalks:[3,4],dinnerMinutes:[90,120,180],freeDay:[0,1,2,3,4]};
+  const choices={plenaryMinutes:[45,60],coffeeMinutes:[15,30,45],transfer:[5,10,15,20,30],blockTalks:[3,4],dinnerMinutes:[90,120,180],freeDay:[-1,0,1,2,3,4],
+    freePeriod:[0,1,2],mondayOpening:[0,1],closingMinutes:[0,15,30,45,60],postersMinutes:[0,30,60,90,120],postersDay:[0,1,2,3,4]};
   const clone=x=>JSON.parse(JSON.stringify(x));
   const fail=message=>{throw Error(message);};
   const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -24,7 +25,8 @@ function createMath4AIState(D,E) {
     if(s.sessions.length!==D.sessions.length||new Set(s.sessions.map(x=>x.id)).size!==D.sessions.length)fail('El archivo debe contener las mismas sesiones de Math4AI.');
     const fields={},counts={};
     for(const k of Object.keys(D.defaults)) {
-      const v=s.config[k];if(!Number.isInteger(v))fail('Parámetro inválido: '+k);
+      const v=s.config[k]===undefined&&s.model_version==='1.1'?E.EXTRA_DEFAULTS[k]:s.config[k];
+      if(!Number.isInteger(v))fail('Parámetro inválido: '+k);
       fields[k]=times.has(k)?`${String(Math.floor(v/60)).padStart(2,'0')}:${String(v%60).padStart(2,'0')}`:String(v);
     }
     for(const original of D.sessions) {
@@ -34,11 +36,11 @@ function createMath4AIState(D,E) {
     }
     const d=normaliseDraft({fields,counts,affinities:s.affinities});scenario(d);return d;
   }
-  function normaliseDraft(d) {
+  function normaliseDraft(d,legacy=false) {
     if(!record(d)||!record(d.fields)||!record(d.counts))fail('Borrador incompleto.');
     const fields={},counts={};
     for(const k of Object.keys(D.defaults)) {
-      const v=d.fields[k];
+      const v=d.fields[k]===undefined&&legacy&&Object.hasOwn(E.EXTRA_DEFAULTS,k)?String(E.EXTRA_DEFAULTS[k]):d.fields[k];
       if(times.has(k)?(typeof v!=='string'||!/^(?:\d{2}:\d{2})?$/.test(v)):!numericText(v))fail('Campo inválido: '+k);
       if(choices[k]&&!choices[k].map(String).includes(v))fail('Opción no admitida: '+k);
       if(times.has(k)&&v&&(Number(v.slice(0,2))>23||Number(v.slice(3))>59))fail('Hora inválida: '+k);
@@ -107,7 +109,7 @@ function createMath4AIState(D,E) {
     let draft,last,selected=0,view='week',changed=false;
     if(raw.format===FORMAT) {
       if(raw.version!==VERSION)fail('Versión de escenario no compatible.');
-      draft=normaliseDraft(raw.draft);last=raw.last;
+      draft=normaliseDraft(raw.draft,raw.model_version==='1.1');last=raw.last;
       if(!Number.isInteger(raw.selected)||raw.selected<0||raw.selected>4||!['week','daily'].includes(raw.view))fail('Selección de vista inválida.');
       selected=raw.selected;view=raw.view;
       changed=raw.source_sha256!==D.source_sha256||raw.model_version!==D.model_version;
